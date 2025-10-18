@@ -1,0 +1,112 @@
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { motion } from "framer-motion";
+
+export default function EDARWebsite() {
+  return (
+    <div className="min-h-screen bg-gray-50 text-gray-900">
+      {/* Header */}
+      <header className="flex justify-between items-center p-6 bg-white shadow-sm">
+        <h1 className="text-2xl font-bold tracking-wide">E-DAR International</h1>
+        <nav className="space-x-6 text-sm font-medium">
+          <a href="#about" className="hover:text-gray-600">About</a>
+          <a href="#services" className="hover:text-gray-600">Services</a>
+          <a href="#projects" className="hover:text-gray-600">Projects</a>
+          <a href="#contact" className="hover:text-gray-600">Contact</a>
+        </nav>
+      </header>
+
+      {/* Hero Section */}
+      <section className="text-center py-28 bg-gradient-to-b from-gray-100 to-white">
+        <motion.h2 
+          initial={{ opacity: 0, y: 20 }} 
+          animate={{ opacity: 1, y: 0 }} 
+          transition={{ duration: 0.8 }}
+          className="text-4xl md:text-5xl font-bold mb-6 text-gray-800"
+        >
+          Building Excellence. Designing Futures.
+        </motion.h2>
+        <p className="text-gray-600 max-w-2xl mx-auto mb-8">
+          E-DAR International combines architectural innovation, interior design, 
+          and advanced construction solutions across Saudi Arabia and India.
+        </p>
+        <Button className="text-white bg-blue-900 hover:bg-blue-800">
+          Explore Our Work
+        </Button>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="py-20 px-6 md:px-16 bg-white">
+        <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+          <img 
+            src="https://images.unsplash.com/photo-1503387762-592deb58ef4e" 
+            alt="Architecture" 
+            className="rounded-2xl shadow-lg"
+          />
+          <div>
+            <h3 className="text-3xl font-semibold mb-4">About E-DAR</h3>
+            <p className="text-gray-600 leading-relaxed">
+              Founded in 2026, E-DAR International is a multidisciplinary studio 
+              specializing in architecture, interior design, and construction. 
+              With a design hub in India and headquarters in Saudi Arabia, 
+              we aim to redefine modern spaces with cultural depth and technical precision.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Services Section */}
+      <section id="services" className="py-20 bg-gray-100 px-6 md:px-16">
+        <h3 className="text-3xl font-semibold text-center mb-10">Our Services</h3>
+        <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
+          {["Architecture", "Interior Design", "Construction"].map((service) => (
+            <Card key={service} className="text-center shadow-md hover:shadow-lg transition">
+              <CardContent className="p-8">
+                <h4 className="text-xl font-semibold mb-2 text-blue-900">{service}</h4>
+                <p className="text-gray-600 text-sm">
+                  Innovative solutions blending functionality, aesthetics, and sustainability for every project.
+                </p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Projects Section */}
+      <section id="projects" className="py-20 px-6 md:px-16 bg-white">
+        <h3 className="text-3xl font-semibold text-center mb-10">Featured Projects</h3>
+        <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-8">
+          {[1, 2, 3].map((i) => (
+            <Card key={i} className="overflow-hidden shadow-md hover:shadow-lg transition">
+              <img
+                src={`https://images.unsplash.com/photo-15${i}0387762-592deb58ef4e`}
+                alt={`Project ${i}`}
+                className="h-48 w-full object-cover"
+              />
+              <CardContent className="p-6">
+                <h4 className="text-lg font-semibold mb-1 text-blue-900">Project {i}</h4>
+                <p className="text-gray-600 text-sm">
+                  Modern design excellence blending culture and innovation.
+                </p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="py-20 bg-blue-900 text-gray-100 text-center">
+        <h3 className="text-3xl font-semibold mb-6">Get in Touch</h3>
+        <p className="text-gray-300 mb-8">Let's collaborate on your next project.</p>
+        <Button variant="outline" className="border-gray-200 text-white hover:bg-blue-800">
+          Contact Us
+        </Button>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-6 text-center text-gray-500 text-sm bg-gray-100">
+        © 2025 E-DAR International. All rights reserved.
+      </footer>
+    </div>
+  );
+}
